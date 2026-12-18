@@ -1,57 +1,31 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b5b46">
-<title>الجمعية الخيرية رفقاء الخير</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b5b46"><title>رفقاء الخير</title>
 <style>
-:root{--green:#0b5b46;--deep:#073d32;--mint:#e9f5ef;--gold:#d6aa55;--ink:#19352e;--muted:#71827c;--bg:#f4f7f5;--line:#e3ebe6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--deep),#11765a);color:white;padding:22px 18px 26px;border-radius:0 0 28px 28px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:13px}.logo{width:58px;height:58px;border-radius:18px;background:#ffffff1c;display:grid;place-items:center;font-size:34px;border:1px solid #ffffff44}
-h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:#d8ebe3}.top button{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:10px 13px;font-size:20px}
-.welcome{margin-top:22px}.welcome h2{font-size:24px;margin:0 0 8px}.welcome p{margin:0;color:#d9eee5;line-height:1.8;font-size:14px}
-.wrap{max-width:1100px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-5px}
-.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #123b2b08}
-.stat{padding:15px}.stat .ico{font-size:29px}.stat small{display:block;color:var(--muted);margin:7px 0}.stat b{font-size:19px}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-title h3{margin:0;font-size:18px}.section-title span{font-size:12px;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{padding:16px 12px;text-align:center;cursor:pointer;min-height:126px;transition:.18s;border-bottom:3px solid var(--mint)}
-.tile:active{transform:scale(.98)}.tile .icon{font-size:38px;line-height:1.25;display:block;margin-bottom:9px}.tile strong{font-size:14px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.page{display:none}.page.active{display:block}.panel{padding:18px;margin-top:14px}.panel h2{margin:0 0 10px;font-size:21px}.panel p{color:var(--muted);line-height:1.9}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.action{background:var(--mint);border:1px solid #d5e9de;border-radius:13px;padding:13px;text-align:right;font:inherit;color:var(--deep);cursor:pointer;font-weight:bold}.action span{font-size:22px;margin-left:7px}
-.back{background:var(--green);color:white;border:0;border-radius:12px;padding:11px 16px;font:inherit;margin:10px 0;cursor:pointer}
-.list{display:grid;gap:9px;margin-top:12px}.list button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:right;font:inherit;cursor:pointer;color:var(--ink)}
-.note{background:#fff8e8;border:1px solid #f1dfb9;border-radius:13px;padding:12px;color:#72571e;font-size:12px;line-height:1.8;margin-top:14px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 12px}
-@media(min-width:700px){.wrap{padding:24px}.stats{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}.tile{min-height:145px}.welcome h2{font-size:30px}}
-</style></head>
-<body>
-<header><div class="top"><div class="brand"><div class="logo">🤝</div><div><h1>الجمعية الخيرية رفقاء الخير</h1><div class="sub">معًا نصل بالخير إلى مستحقيه</div></div></div><button onclick="goHome()" aria-label="الرئيسية">⌂</button></div>
-<div class="welcome"><h2>أهلًا بك في نظام الجمعية</h2><p>منصة منظمة لمتابعة الحالات والمشروعات والإدارة المالية والتقارير.</p></div></header>
-<main class="wrap">
-<div id="home" class="page active">
-<div class="stats"><div class="stat"><div class="ico">💰</div><small>الوارد</small><b>—</b></div><div class="stat"><div class="ico">🧾</div><small>الصادر</small><b>—</b></div><div class="stat"><div class="ico">🧡</div><small>الحالات</small><b>—</b></div><div class="stat"><div class="ico">📌</div><small>المشروعات</small><b>—</b></div></div>
-<div class="section-title"><h3>القوائم الرئيسية</h3><span>اضغط على أي قسم لفتحه</span></div>
-<div class="tiles" id="mainTiles"></div>
-<div class="note">هذه نسخة واجهة تجريبية. لا تدخل بيانات حقيقية أو صور مستفيدين؛ يلزم ربطها بقاعدة بيانات آمنة وتسجيل دخول وصلاحيات قبل الاستخدام الفعلي.</div>
-</div>
-<div id="detail" class="page"><button class="back" onclick="goHome()">→ العودة للقوائم</button><div class="panel"><h2 id="pageTitle"></h2><p id="pageDesc"></p><div class="actions" id="pageActions"></div></div><div class="panel"><h3>ملاحظات القسم</h3><p>يمكن تطوير هذا القسم لاحقًا لإضافة النماذج والجداول والتقارير والصلاحيات المطلوبة.</p></div></div>
-</main><footer>الجمعية الخيرية رفقاء الخير © 2026</footer>
+:root{--g:#0b5b46;--d:#073d32;--m:#e9f5ef;--bg:#f4f7f5;--ink:#19352e;--mut:#71827c;--line:#e1eae4}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial;color:var(--ink)}header{background:linear-gradient(120deg,var(--d),#11765a);color:#fff;padding:20px 16px 25px;border-radius:0 0 25px 25px}.head{display:flex;align-items:center;gap:12px}.logo{font-size:38px;background:#ffffff20;padding:9px 13px;border-radius:17px}h1{font-size:20px;margin:0 0 5px}.muted{color:#d5e9e0;font-size:12px}.wrap{max-width:950px;margin:auto;padding:16px}.stats,.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.stat,.tile,.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #123b2b08}.stat{padding:14px}.stat span{font-size:28px}.stat small{display:block;color:var(--mut);margin:6px 0}.tile{padding:16px 10px;min-height:120px;text-align:center;border-bottom:3px solid var(--m);cursor:pointer;color:var(--ink);font:inherit}.tile span{display:block;font-size:38px;margin-bottom:8px}.tile b{font-size:14px}.tile small{display:block;color:var(--mut);font-size:11px;margin-top:5px}.section{margin:22px 0 11px;font-weight:bold}.page{display:none}.page.active{display:block}.panel{padding:17px;margin-top:13px}.panel h2{margin:0 0 12px}.back,.primary{border:0;background:var(--g);color:white;padding:12px 16px;border-radius:11px;font:inherit;cursor:pointer}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{background:var(--m);border:1px solid #d6e9de;border-radius:12px;padding:13px;text-align:right;color:var(--d);font:inherit;cursor:pointer}.formgrid{display:grid;gap:11px}label{font-size:13px;font-weight:bold}input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #cbd9d0;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:80px;resize:vertical}.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px;background:#fbfdfb}.record b{display:block;margin-bottom:5px}.record small{color:var(--mut)}.delete{float:left;background:#fff0ee;color:#a33;border:0;border-radius:8px;padding:6px 9px}.hint{background:#fff8e8;border:1px solid #efdfb9;padding:12px;border-radius:12px;font-size:12px;line-height:1.8;margin-top:14px;color:#70561c}footer{text-align:center;color:var(--mut);font-size:11px;padding:24px}@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}.formgrid .wide{grid-column:1/-1}}
+</style></head><body>
+<header><div class="head"><div class="logo">🤝</div><div><h1>الجمعية الخيرية رفقاء الخير</h1><div class="muted">نظام إدارة الجمعية ومشروعاتها</div></div></div><p class="muted" style="margin:16px 0 0">منصة تجريبية لإدخال بيانات الأقسام وحفظها على هذا المتصفح.</p></header>
+<main class="wrap"><div id="home" class="page active"><div class="stats"><div class="stat"><span>💰</span><small>الوارد المسجل</small><b id="incoming">0</b></div><div class="stat"><span>🧾</span><small>الصادر المسجل</small><b id="outgoing">0</b></div><div class="stat"><span>🧡</span><small>عدد السجلات</small><b id="count">0</b></div><div class="stat"><span>📁</span><small>الأقسام</small><b>9</b></div></div><div class="section">القوائم الرئيسية</div><div class="tiles" id="tiles"></div><div class="hint">تنبيه مهم: البيانات تحفظ داخل المتصفح على هذا الجهاز فقط، ولا تتزامن مع أجهزة أخرى. لا تدخل أسماء أو أرقام هواتف أو تفاصيل مالية حقيقية أو صور مستفيدين. يلزم إنشاء قاعدة بيانات آمنة وتسجيل دخول وصلاحيات قبل الاستخدام الفعلي.</div></div>
+<div id="inside" class="page"><button class="back" onclick="home()">→ العودة</button><div class="panel"><h2 id="title"></h2><p id="desc" style="color:var(--mut);font-size:13px"></p><div class="actions" id="subs"></div></div><div class="panel"><h3 id="formtitle">إضافة سجل جديد</h3><form id="entryForm"><div class="formgrid" id="fields"></div><button class="primary" style="margin-top:14px" type="submit">حفظ السجل</button></form></div><div class="panel"><h3>السجلات المحفوظة</h3><div id="records"></div></div></div></main><footer>رفقاء الخير © 2026</footer>
 <script>
-const sections=[
-['📊','لوحة التحكم','ملخص عام لمتابعة أعمال الجمعية',['ملخص اليوم','ملخص الأسبوع','ملخص الشهر','آخر العمليات']],
-['🏛️','نبذة عن الجمعية','تعريف الجمعية ورؤيتها ورسالتها وأهدافها',['نبذة الجمعية','الرؤية والرسالة','الأهداف','مجالات العمل','وسائل التواصل']],
-['💳','الإدارة المالية','متابعة الإيرادات والمصروفات والأرصدة',['الوارد','الصادر','التبرعات','الزكاة والصدقات','القروض والسلف','أرصدة الصناديق','مراجعة الحسابات']],
-['🧡','إدارة الحالات','تنظيم ملفات الحالات والمساعدات',['إضافة حالة','جميع الحالات','الحالات المستحقة','المساعدات المصروفة','ملفات ومستندات الحالات']],
-['🏗️','المشروعات','إدارة مشروعات الجمعية وميزانياتها',['جميع المشروعات','إنشاء مشروع','ميزانية المشروع','إيرادات ومصروفات','نتائج المشروعات']],
-['🌙','المواسم والحملات','متابعة الحملات والمواسم الخيرية',['رمضان','الشتاء','الأضاحي','الإطعام','حملات التبرع']],
-['📈','التقارير','تقارير الأداء والحسابات',['تقرير يومي','تقرير أسبوعي','تقرير شهري','تقرير سنوي','تقارير المتبرعين','تقارير الحالات']],
-['🖼️','أرشيف الصور','أرشيف مستقل لصور الحالات وصور الأعمال والأنشطة',['صور الحالات','صور الأعمال والأنشطة','البحث في الأرشيف','ألبومات المشروعات']],
-['⚙️','إدارة النظام','إعدادات النظام والمستخدمين',['المستخدمون','الصلاحيات','سجل العمليات','إعدادات الجمعية','إدارة القوائم']]
+const data=[
+['📊','لوحة التحكم','متابعة مؤشرات العمل',['ملخص اليوم','ملخص الأسبوع','ملخص الشهر','آخر العمليات']],
+['🏛️','نبذة عن الجمعية','تعريف الجمعية ورسالتها وأهدافها',['نبذة الجمعية','الرؤية والرسالة','الأهداف','مجالات العمل','وسائل التواصل']],
+['💳','الإدارة المالية','تسجيل الإيرادات والمصروفات والتبرعات',['الوارد','الصادر','التبرعات','الزكاة والصدقات','القروض والسلف','أرصدة الصناديق','مراجعة الحسابات']],
+['🧡','إدارة الحالات','متابعة الحالات والمساعدات',['إضافة حالة','جميع الحالات','الحالات المستحقة','المساعدات المصروفة','ملفات الحالات']],
+['🏗️','المشروعات','متابعة مشروعات الجمعية',['جميع المشروعات','إنشاء مشروع','ميزانية المشروع','إيرادات ومصروفات','نتائج المشروعات']],
+['🌙','المواسم والحملات','إدارة الحملات الموسمية',['رمضان','الشتاء','الأضاحي','الإطعام','حملات التبرع']],
+['📈','التقارير','متابعة التقارير الدورية',['يومي','أسبوعي','شهري','سنوي','تقارير المتبرعين','تقارير الحالات']],
+['🖼️','أرشيف الصور','أرشيف صور الحالات وصور الأعمال',['صور الحالات','صور الأعمال والأنشطة','البحث في الأرشيف','ألبومات المشروعات']],
+['⚙️','إدارة النظام','إعدادات النظام',['المستخدمون','الصلاحيات','سجل العمليات','إعدادات الجمعية','إدارة القوائم']]
 ];
-const tiles=document.getElementById('mainTiles');
-sections.forEach((s,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="icon">${s[0]}</span><strong>${s[1]}</strong><small>${s[2]}</small>`;b.onclick=()=>openSection(i);tiles.appendChild(b)});
-function openSection(i){const s=sections[i];document.getElementById('home').classList.remove('active');document.getElementById('detail').classList.add('active');document.getElementById('pageTitle').textContent=s[0]+' '+s[1];document.getElementById('pageDesc').textContent=s[2];const a=document.getElementById('pageActions');a.innerHTML='';s[3].forEach((v,j)=>{const b=document.createElement('button');b.className='action';b.innerHTML=`<span>${['📂','➕','📋','🔎','🗂️','📑'][j%6]}</span>${v}`;b.onclick=()=>{document.getElementById('pageDesc').textContent='تم فتح: '+v+' — هذا موضع تجهيز شاشة '+v+' في الإصدار التطويري.';};a.appendChild(b)});window.scrollTo(0,0)}
-function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.add('active');window.scrollTo(0,0)}
+let current=2,currentSub='الوارد';const $=id=>document.getElementById(id);const storeKey='refaqa_demo_records_v4';
+function getRecords(){try{return JSON.parse(localStorage.getItem(storeKey)||'[]')}catch(e){return []}}
+function saveRecords(r){localStorage.setItem(storeKey,JSON.stringify(r));refreshStats()}
+function refreshStats(){let r=getRecords();$('count').textContent=r.length;$('incoming').textContent=r.filter(x=>x.kind==='الوارد').reduce((a,x)=>a+(+x.amount||0),0).toLocaleString('ar-EG');$('outgoing').textContent=r.filter(x=>x.kind==='الصادر').reduce((a,x)=>a+(+x.amount||0),0).toLocaleString('ar-EG')}
+data.forEach((d,i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML=`<span>${d[0]}</span><b>${d[1]}</b><small>${d[2]}</small>`;b.onclick=()=>open(i);$('tiles').appendChild(b)});
+function home(){$('inside').classList.remove('active');$('home').classList.add('active');refreshStats();scrollTo(0,0)}
+function open(i){current=i;$('home').classList.remove('active');$('inside').classList.add('active');$('title').textContent=data[i][0]+' '+data[i][1];$('desc').textContent=data[i][2];$('subs').innerHTML='';data[i][3].forEach((s,j)=>{let b=document.createElement('button');b.className='action';b.textContent=['📂 ','➕ ','📋 ','🔎 '][j%4]+s;b.onclick=()=>choose(s);$('subs').appendChild(b)});choose(data[i][3][0]);scrollTo(0,0)}
+function choose(s){currentSub=s;$('formtitle').textContent='إضافة سجل: '+s;let fields=$('fields');fields.innerHTML='';let defs=[['العنوان أو البيان','text'],['التاريخ','date'],['المبلغ (إن وجد)','number'],['التصنيف','text'],['ملاحظات','textarea']];if(current===1)defs=[['العنوان','text'],['النص أو التفاصيل','textarea'],['التاريخ','date']];if(current===3)defs=[['رمز الحالة التجريبي','text'],['نوع الاحتياج','text'],['تاريخ التسجيل','date'],['ملاحظات عامة','textarea']];if(current===4||current===5)defs=[['اسم المشروع أو الحملة','text'],['التاريخ','date'],['الميزانية أو المبلغ','number'],['الوصف','textarea']];if(current===7)defs=[['عنوان الألبوم','text'],['التاريخ','date'],['وصف عام دون بيانات شخصية','textarea']];defs.forEach((d,j)=>{let lab=document.createElement('label');lab.textContent=d[0];let el=document.createElement(d[1]==='textarea'?'textarea':'input');if(d[1]!=='textarea')el.type=d[1];el.name='f'+j;el.placeholder=d[0];if(d[1]==='date')el.value=new Date().toISOString().slice(0,10);let wrap=document.createElement('div');wrap.className=(d[1]==='textarea'?'wide':'');lab.appendChild(el);wrap.appendChild(lab);fields.appendChild(wrap)});renderRecords()}
+$('entryForm').onsubmit=e=>{e.preventDefault();let vals=[...$('fields').querySelectorAll('input,textarea')].map(x=>x.value.trim());if(!vals[0]){alert('اكتب العنوان أو البيان أولًا');return}let rec={id:Date.now(),section:data[current][1],sub:currentSub,kind:currentSub,vals};let r=getRecords();r.unshift(rec);saveRecords(r);e.target.reset();choose(currentSub);alert('تم حفظ السجل على هذا الجهاز')};
+function renderRecords(){let all=getRecords().filter(x=>x.section===data[current][1]&&x.sub===currentSub);$('records').innerHTML=all.length?'':'<p style="color:#71827c">لا توجد سجلات بعد.</p>';all.forEach(r=>{let div=document.createElement('div');div.className='record';let title=document.createElement('b');title.textContent=r.vals[0];let info=document.createElement('small');info.textContent=r.vals.slice(1).filter(Boolean).join(' • ');let del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{saveRecords(getRecords().filter(x=>x.id!==r.id));renderRecords()};div.append(del,title,info);$('records').appendChild(div)})}
+refreshStats();
 </script></body></html>
