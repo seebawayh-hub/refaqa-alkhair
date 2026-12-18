@@ -1,65 +1,27 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رفقاء الخير | نظام إدارة الجمعية</title>
-<style>
-:root{--navy:#173b35;--green:#246b56;--gold:#d6a84f;--bg:#f4f7f5;--ink:#20312c;--muted:#718079;--line:#e3ebe6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,#173b35,#2d765d);color:#fff;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:700}.sub{font-size:12px;opacity:.8;margin-top:6px}
-main{max-width:1200px;margin:24px auto;padding:0 16px}.notice{background:#fff6df;border:1px solid #f0d99e;padding:12px 14px;border-radius:12px;color:#73551a;font-size:13px;line-height:1.8;margin-bottom:18px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 15px;cursor:pointer;color:var(--ink);font-weight:600}.tab.active{background:var(--green);color:white;border-color:var(--green)}
-h2{font-size:20px;margin:8px 0 16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #163b3510}.card small{color:var(--muted)}.number{font-size:25px;font-weight:700;margin-top:10px;color:var(--green)}
-.panel{margin-bottom:16px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:145px}label{font-size:13px;color:var(--muted)}input,select,textarea{font:inherit;border:1px solid #d7e2dc;border-radius:9px;padding:11px;background:#fff;min-width:0;width:100%}
-button.primary{background:var(--green);color:#fff;border:0;border-radius:9px;padding:12px 18px;font:inherit;cursor:pointer}button.secondary{background:#edf4f0;color:var(--green);border:1px solid #d8e7de;border-radius:9px;padding:10px 14px;cursor:pointer}
-table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);background:#f8faf9}
-.tablewrap{overflow:auto}.empty{color:var(--muted);padding:22px;text-align:center}.hidden{display:none}.muted{color:var(--muted);font-size:13px;line-height:1.8}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:600px){header{padding:18px}.brand{font-size:19px}.tab{flex:1}.row>*{min-width:100%}}
-</style></head>
-<body>
-<header><div><div class="brand">الجمعية الخيرية رفقاء الخير</div><div class="sub">نظام تجريبي لإدارة الأعمال والمشروعات</div></div><div>إصدار تجريبي 1.0</div></header>
-<main>
-<div class="notice"><b>تنبيه:</b> هذه نسخة تجريبية تحفظ ما تدخله على هذا الجهاز والمتصفح فقط. لا تستخدمها لتسجيل بيانات حقيقية أو بيانات مستفيدين أو أموال قبل ربط قاعدة بيانات آمنة وتفعيل حسابات المستخدمين والصلاحيات.</div>
-<nav>
-<button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="money">الحسابات</button><button class="tab" data-page="cases">الحالات</button><button class="tab" data-page="projects">المشروعات</button><button class="tab" data-page="reports">التقارير</button><button class="tab" data-page="users">المستخدمون</button>
-</nav>
-<section id="home">
-<h2>لوحة التحكم</h2><div class="cards">
-<div class="card"><small>إجمالي الوارد</small><div class="number" id="inTotal">0 ج.م</div></div>
-<div class="card"><small>إجمالي الصادر</small><div class="number" id="outTotal">0 ج.م</div></div>
-<div class="card"><small>الرصيد التجريبي</small><div class="number" id="balance">0 ج.م</div></div>
-<div class="card"><small>عدد القيود</small><div class="number" id="count">0</div></div>
-</div><div class="panel"><h2>آخر الحركات المالية</h2><div id="recent" class="empty">لا توجد حركات مسجلة حتى الآن.</div></div>
-</section>
-<section id="money" class="hidden"><h2>تسجيل حركة مالية تجريبية</h2><div class="panel"><form id="moneyForm"><div class="row">
-<div class="field"><label>نوع الحركة</label><select id="kind"><option value="in">وارد</option><option value="out">صادر</option></select></div>
-<div class="field"><label>التصنيف</label><select id="category"><option>تبرعات عامة</option><option>زكاة</option><option>صدقات</option><option>مشروع</option><option>قرض</option><option>مصروفات إدارية</option></select></div>
-<div class="field"><label>المبلغ بالجنيه</label><input id="amount" type="number" min="1" step=".01" required placeholder="مثال: 500"></div>
-<div class="field"><label>التاريخ</label><input id="date" type="date" required></div>
-<div class="field"><label>البيان</label><input id="description" required placeholder="وصف مختصر"></div>
-<button class="primary">حفظ الحركة</button></div></form></div>
-<div class="panel"><h2>سجل الحركات</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody id="moneyRows"></tbody></table></div><p class="muted">لا يوجد حذف أو تعديل في هذه النسخة التجريبية؛ سجل الإنتاج سيحتاج سجل مراجعة وقيودًا عكسية.</p></div></section>
-<section id="cases" class="hidden"><h2>ملفات الحالات</h2><div class="panel"><p>سيشمل ملف الحالة: الاسم، السن، الحالة الاجتماعية، عدد الأولاد، نوع السكن والإيجار، العنوان، الهاتف، المرشح، المساعدات المصروفة، الملاحظات والمستندات.</p><p class="muted">هذا القسم واجهة تعريفية فقط في هذه النسخة. لا تدخل أسماء أو أرقام هواتف حقيقية.</p></div></section>
-<section id="projects" class="hidden"><h2>المشروعات والمواسم</h2><div class="panel"><p>إدارة المشروعات، المواسم، الميزانيات، التبرعات المخصصة، والمصروفات المرتبطة بكل مشروع.</p><p class="muted">سيتم تفعيل الحفظ المشترك بعد إعداد قاعدة البيانات.</p></div></section>
-<section id="reports" class="hidden"><h2>التقارير</h2><div class="panel"><p>التقارير المستهدفة: يومية، أسبوعية، شهرية، سنوية، مع فصل الزكاة والصدقات والتبرعات المقيدة والقروض وأموال المشروعات.</p><button class="secondary" onclick="window.print()">طباعة الصفحة التجريبية</button></div></section>
-<section id="users" class="hidden"><h2>المستخدمون والصلاحيات</h2><div class="panel"><ul><li>مدير رئيسي</li><li>مساعد إداري</li><li>مسؤول مالي</li><li>مدخل بيانات</li><li>مشاهد للتقارير</li></ul><p class="muted">لا يوجد تسجيل دخول فعلي في النسخة الحالية. لن تعمل الصلاحيات إلا بعد ربط نظام مصادقة وقاعدة بيانات.</p></div></section>
-</main><footer>الجمعية الخيرية رفقاء الخير — نموذج أولي للتجربة فقط</footer>
-<script>
-const key='refaqa_demo_transactions_v1';
-let tx=JSON.parse(localStorage.getItem(key)||'[]');
-const money=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
-function render(){
- const ins=tx.filter(x=>x.kind==='in').reduce((a,x)=>a+x.amount,0),outs=tx.filter(x=>x.kind==='out').reduce((a,x)=>a+x.amount,0);
- document.getElementById('inTotal').textContent=money(ins);document.getElementById('outTotal').textContent=money(outs);document.getElementById('balance').textContent=money(ins-outs);document.getElementById('count').textContent=tx.length;
- const rows=tx.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${x.kind==='in'?'وارد':'صادر'}</td><td>${x.category}</td><td>${escapeHtml(x.description)}</td><td>${money(x.amount)}</td></tr>`).join('');
- document.getElementById('moneyRows').innerHTML=rows||'<tr><td colspan="5" class="empty">لا توجد حركات.</td></tr>';
- document.getElementById('recent').innerHTML=rows?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>${tx.slice(-5).reverse().map(x=>`<tr><td>${x.date}</td><td>${x.kind==='in'?'وارد':'صادر'}</td><td>${x.category}</td><td>${escapeHtml(x.description)}</td><td>${money(x.amount)}</td></tr>`).join('')}</tbody></table></div>`:'لا توجد حركات مسجلة حتى الآن.';
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.page));}));
-document.getElementById('date').value=new Date().toISOString().slice(0,10);
-document.getElementById('moneyForm').addEventListener('submit',e=>{e.preventDefault();tx.push({kind:kind.value,category:category.value,amount:Number(amount.value),date:date.value,description:description.value.trim()});localStorage.setItem(key,JSON.stringify(tx));e.target.reset();date.value=new Date().toISOString().slice(0,10);render();});
-render();
-</script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رفقاء الخير</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#20332c;font:16px Tahoma,Arial}header{background:#17483a;color:white;padding:24px}header h1{margin:0}header p{margin:8px 0 0}.layout{max-width:1200px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:250px 1fr;gap:16px}aside,main section{background:white;border:1px solid #dfe9e2;border-radius:14px;padding:16px}aside{height:max-content}nav button{display:block;width:100%;text-align:right;background:none;border:0;border-radius:8px;padding:11px;cursor:pointer;font:inherit;color:#234}nav button:hover,nav button.active{background:#e6f1eb;color:#176047;font-weight:bold}.child{padding-right:30px!important;font-size:14px!important}h2{color:#17483a}input,textarea,select{width:100%;padding:10px;border:1px solid #ccd9d0;border-radius:8px;margin:6px 0 12px;font:inherit}textarea{min-height:110px}.primary,.secondary{padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}.primary{background:#247357;color:white;border:0}.secondary{background:white;border:1px solid #ccd9d0}.page{display:none}.page.active{display:block}.item{border:1px solid #e1e9e4;padding:10px;border-radius:9px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.photo{border:1px solid #ddd;border-radius:9px;overflow:hidden}.photo img{width:100%;height:120px;object-fit:cover}.photo div{padding:8px;font-size:13px}.warning{background:#fff5df;border:1px solid #ecd9a9;border-radius:9px;padding:12px;line-height:1.8;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#edf5f0;border-radius:10px;padding:14px}.muted{color:#687970;font-size:13px}@media(max-width:750px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style><header><h1>الجمعية الخيرية رفقاء الخير</h1><p>منصة تنظيم الأعمال والمشروعات والخدمات المجتمعية</p></header><div class="layout"><aside><b>القائمة الرئيسية</b><nav id="nav">
+<button data-id="home" class="active">الرئيسية</button><button data-id="about">نبذة عن الجمعية</button><button data-id="finance">الإدارة المالية</button><div id="sub-finance"></div><button data-id="cases">إدارة الحالات</button><div id="sub-cases"></div><button data-id="projects">المشروعات</button><div id="sub-projects"></div><button data-id="campaigns">المواسم والحملات</button><button data-id="reports">التقارير</button><button data-id="archive">أرشيف الصور</button><button data-id="settings">إدارة القوائم والإعدادات</button></nav></aside><main>
+<section id="home" class="page active"><h2>مرحبًا بكم في رفقاء الخير</h2><p>مساحة موحدة لتنظيم أعمال الجمعية ومتابعة مشروعاتها وخدمة المستفيدين.</p><div class="stats"><div class="stat">الإدارة المالية<br><b>—</b></div><div class="stat">ملفات الحالات<br><b>—</b></div><div class="stat">المشروعات<br><b>—</b></div></div><p class="warning">نسخة تجريبية فقط. لا تدخل بيانات حقيقية أو معلومات مستفيدين أو بيانات مالية؛ التخزين الحالي محلي على هذا الجهاز وليس قاعدة بيانات مشتركة.</p></section>
+<section id="about" class="page"><h2>نبذة عن الجمعية</h2><label>النبذة التعريفية</label><textarea id="aboutText">الجمعية الخيرية رفقاء الخير تسعى إلى تنظيم أعمال البر والمساعدات المجتمعية، وتنفيذ المشروعات والحملات لخدمة الأسر والأفراد المستحقين، بروح التعاون والشفافية.</textarea><button class="primary" onclick="localStorage.setItem('about',aboutText.value);alert('تم الحفظ على هذا الجهاز')">حفظ النبذة</button></section>
+<section id="finance" class="page"><h2>الإدارة المالية</h2><p>الأقسام المالية التجريبية:</p><div id="financeItems"></div></section>
+<section id="cases" class="page"><h2>إدارة الحالات</h2><p>قسم مخصص لملفات الحالات والمساعدات والمستندات. سيحتاج إلى تسجيل دخول وصلاحيات وقاعدة بيانات آمنة.</p></section>
+<section id="projects" class="page"><h2>المشروعات</h2><p>قسم لإدارة المشروعات والميزانيات والإيرادات والمصروفات والنتائج.</p></section>
+<section id="campaigns" class="page"><h2>المواسم والحملات</h2><p>رمضان، الشتاء، الأضاحي، الإطعام، وحملات التبرع.</p></section>
+<section id="reports" class="page"><h2>التقارير</h2><p>تقارير يومية وأسبوعية وشهرية وسنوية بعد ربط قاعدة البيانات.</p></section>
+<section id="archive" class="page"><h2>أرشيف الصور</h2><label>القسم</label><select id="kind"><option value="case">صور الحالات</option><option value="work">صور ما تم عمله</option></select><label>وصف الصور</label><input id="desc" placeholder="وصف مختصر"><label>اختيار الصور</label><input id="files" type="file" accept="image/*" multiple><button class="primary" onclick="addPhotos()">إضافة الصور</button><h3>صور الحالات</h3><div id="caseGallery" class="gallery"></div><h3>صور ما تم عمله</h3><div id="workGallery" class="gallery"></div><p class="warning">لا تستخدم صورًا حقيقية للمستفيدين في هذه النسخة. الصور محفوظة محليًا في المتصفح ولا تُرفع إلى خادم.</p></section>
+<section id="settings" class="page"><h2>إدارة القوائم والإعدادات</h2><label>اسم القائمة الجديدة</label><input id="newName" placeholder="اسم القائمة"><label>إضافتها تحت</label><select id="parent"><option value="">قائمة رئيسية</option></select><button class="primary" onclick="addMenu()">إضافة قائمة</button><h3>القوائم الحالية</h3><div id="menuItems"></div><p class="warning">الصلاحيات وسجل العمليات والحذف الآمن والحقول المخصصة تتطلب قاعدة بيانات وخادمًا؛ لا يوفرها ملف HTML وحده.</p></section>
+</main></div><script>
+const base=[['finance','الوارد','finance'],['finance','الصادر','finance'],['finance','التبرعات','finance'],['finance','الزكاة والصدقات','finance'],['finance','القروض والسلف','finance'],['cases','إضافة حالة','cases'],['cases','جميع الحالات','cases'],['cases','المساعدات المصروفة','cases'],['projects','جميع المشروعات','projects']];
+let menus=JSON.parse(localStorage.getItem('menus')||'null')||base.map((x,i)=>({id:'d'+i,parent:x[0],name:x[1]})),photos=JSON.parse(localStorage.getItem('photos')||'[]');
+function render(){['finance','cases','projects'].forEach(k=>document.getElementById('sub-'+k).innerHTML=menus.filter(m=>m.parent===k).map(m=>`<button class="child" data-id="${m.id}">↳ ${safe(m.name)}</button>`).join(''));document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.id,b));let roots=[['','قائمة رئيسية'],...['finance','cases','projects'].map(k=>[k,({finance:'الإدارة المالية',cases:'إدارة الحالات',projects:'المشروعات'})[k]])];parent.innerHTML=roots.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');menuItems.innerHTML=menus.map(m=>`<div class="item">${safe(m.name)} <span><button class="secondary" onclick="rename('${m.id}')">تعديل</button> <button class="secondary" onclick="del('${m.id}')">حذف</button></span></div>`).join('');financeItems.innerHTML=menus.filter(m=>m.parent==='finance').map(m=>`<div class="item">${safe(m.name)}</div>`).join('');}
+function show(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));(document.getElementById(id)||document.getElementById('home')).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active')}
+function addMenu(){let n=newName.value.trim();if(!n)return alert('اكتب اسم القائمة');menus.push({id:'m'+Date.now(),name:n,parent:parent.value});newName.value='';save()}
+function rename(id){let m=menus.find(x=>x.id===id),n=prompt('الاسم الجديد',m.name);if(n&&n.trim()){m.name=n.trim();save()}}
+function del(id){if(confirm('حذف القائمة؟')){menus=menus.filter(m=>m.id!==id&&m.parent!==id);save()}}
+function save(){localStorage.setItem('menus',JSON.stringify(menus));render()}
+function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addPhotos(){[...files.files].forEach(f=>{let r=new FileReader();r.onload=()=>{photos.push({kind:kind.value,desc:desc.value||f.name,data:r.result});localStorage.setItem('photos',JSON.stringify(photos));renderPhotos()};r.readAsDataURL(f)})}
+function renderPhotos(){for(let k of ['case','work'])document.getElementById(k==='case'?'caseGallery':'workGallery').innerHTML=photos.filter(p=>p.kind===k).map(p=>`<div class="photo"><img src="${p.data}"><div>${safe(p.desc)}</div></div>`).join('')}
+if(localStorage.getItem('about'))aboutText.value=localStorage.getItem('about');render();renderPhotos();
+</script></html>
